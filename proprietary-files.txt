@@ -310,6 +310,7 @@ vendor/lib64/libhdcp1prov.so
 vendor/lib64/libhdcp2p2prov.so
 vendor/lib64/libhdcpsrm.so
 vendor/lib64/liboemcrypto.so
+vendor/lib64/libwvaidl.so
 
 # DSP - ADSP modules
 vendor/lib/rfsa/adsp/bm3a68v08s11n52.bin
@@ -628,6 +629,7 @@ vendor/lib64/libqcodec2_basecodec.so
 vendor/lib64/libqcodec2_bypassfilter.so
 vendor/lib64/libqcodec2_core.so
 vendor/lib64/libqcodec2_cvpfilter.so
+vendor/lib64/libqcodec2_filterbase.so
 vendor/lib64/libqcodec2_hooks.so
 vendor/lib64/libqcodec2_imgtxrfilter.so
 vendor/lib64/libqcodec2_mockfilter.so
@@ -951,6 +953,7 @@ vendor/lib64/lib-qhcpservice.so
 vendor/lib64/libQtiRilLoadable.so
 vendor/lib64/liblqe.so
 vendor/lib64/libqcrilDataModule.so
+vendor/lib64/libqcrilNr.so
 vendor/lib64/libqcrilNrCellInfoModule.so
 vendor/lib64/libqcrilNrFramework.so
 vendor/lib64/libqcrilNrLogger.so
@@ -968,10 +971,13 @@ vendor/lib64/libril-legacy.so
 vendor/lib64/librilqmimiscservices.so
 vendor/lib64/qcrilInterfaces.so
 vendor/lib64/qcrilMarshal.so
+vendor/lib64/qcrilNrQmiModule.so
 vendor/lib64/qcrilNrSecureMode.so
 vendor/lib64/qcrilNr_aidl_IQtiRadioConfig.so
+vendor/lib64/qcrilNr_aidl_IRadioConfig.so
 vendor/lib64/qcrilNr_aidl_IRadioMessaging.so
 vendor/lib64/qcrilNr_aidl_IRadioModem.so
+vendor/lib64/qcrilNr_aidl_IRadioNetwork.so
 vendor/lib64/qcrilNr_aidl_IRadioSim.so
 vendor/lib64/qcrilNr_aidl_IRadioVoice.so
 vendor/lib64/qcrilNr_aidl_common.so
@@ -1212,6 +1218,7 @@ vendor/lib64/libsns_direct_channel_stub.so
 vendor/lib64/libsns_dynamic_loader_stub.so
 vendor/lib64/libsns_registry_skel.so
 vendor/lib64/libsns_remote_proc_state_stub.so
+vendor/lib64/libsnsapi.so
 vendor/lib64/libsnsdiaglog.so
 vendor/lib64/libsnsutils.so
 vendor/lib64/libssc.so
@@ -1260,3 +1267,7 @@ vendor/lib64/vendor.qti.hardware.sigma_miracast@1.0.so
 
 # Bluetooth peripheral control (required by the stock Bluetooth HAL)
 vendor/lib64/libPeripheralStateUtils.so
+
+# Thermal and limits
+vendor/lib64/liblmthermallistner.so
+vendor/lib64/libthermalclient.so
