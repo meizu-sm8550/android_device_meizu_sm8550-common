@@ -10,7 +10,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace m2391::ir {
+namespace meizu::ir {
 
 inline constexpr size_t kLircBufferSize = 1024;
 inline constexpr int64_t kLircMaxDurationUs = 500000;
@@ -63,4 +63,4 @@ int transmitLirc(Io& io, int32_t carrier, const std::vector<int32_t>& pattern) {
     return 0;
 }
 
-}  // namespace m2391::ir
+}  // namespace meizu::ir

@@ -68,9 +68,9 @@ public:
         // Carrier programming, write and the trailing off interval form one
         // transaction, even when Binder dispatches calls on multiple threads.
         std::lock_guard<std::mutex> guard(lock_);
-        const int result = m2391::ir::transmitLirc(io_, carrier, pattern);
+        const int result = meizu::ir::transmitLirc(io_, carrier, pattern);
         if (result == 0) return Status::ok();
-        __android_log_print(ANDROID_LOG_ERROR, "m2391-ir", "transmit %d Hz (%zu entries): %s",
+        __android_log_print(ANDROID_LOG_ERROR, "meizu-ir", "transmit %d Hz (%zu entries): %s",
                             carrier, pattern.size(), strerror(-result));
         if (result == -EOPNOTSUPP) return Status::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
         return Status::fromServiceSpecificError(-result);

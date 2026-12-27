@@ -4,7 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <permissions>
-    <privapp-permissions package="org.lineageos.m2391.gestures">
+    <privapp-permissions package="org.lineageos.meizu.gestures">
         <permission name="android.permission.DEVICE_POWER" />
         <permission name="android.permission.INTERACT_ACROSS_USERS_FULL" />
         <permission name="android.permission.USE_BIOMETRIC_INTERNAL" />

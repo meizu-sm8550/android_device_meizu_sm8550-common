@@ -4,7 +4,7 @@
 //
 
 runtime_resource_overlay {
-    name: "M2391TelephonyOverlay",
+    name: "MeizuSm8550TelephonyOverlay",
     certificate: "platform",
     product_specific: true,
     sdk_version: "current",

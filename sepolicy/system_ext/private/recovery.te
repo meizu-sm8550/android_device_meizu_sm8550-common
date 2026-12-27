@@ -3,14 +3,14 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-type m2391_ufs_control_device, dev_type;
-type m2391_recovery_bootctl_exec, exec_type, file_type;
+type meizu_ufs_control_device, dev_type;
+type meizu_recovery_bootctl_exec, exec_type, file_type;
 not_recovery(`
-    typeattribute m2391_recovery_bootctl_exec system_file_type;
+    typeattribute meizu_recovery_bootctl_exec system_file_type;
 ')
 
 recovery_only(`
-    domain_auto_trans(init, m2391_recovery_bootctl_exec, hal_bootctl_default)
+    domain_auto_trans(init, meizu_recovery_bootctl_exec, hal_bootctl_default)
     # First-stage init creates these nodes before loading the Recovery policy.
     allow init { boot_block_device dtbo_block_device super_block_device }:{ blk_file lnk_file } relabelto;
     # The Qualcomm Boot HAL reads slot attributes and updates the GPT.
@@ -21,7 +21,7 @@ recovery_only(`
     r_dir_file(hal_bootctl_default, sysfs_dt_firmware_android)
     allow hal_bootctl_default dev_type:blk_file getattr;
     allow hal_bootctl_default { boot_block_device root_block_device }:blk_file rw_file_perms;
-    allow hal_bootctl_default m2391_ufs_control_device:chr_file rw_file_perms;
+    allow hal_bootctl_default meizu_ufs_control_device:chr_file rw_file_perms;
     allow hal_bootctl_default self:capability sys_rawio;
     r_dir_file(hal_bootctl_default, sysfs)
     # Physical standalone Recovery and DTBO are managed by userspace Fastboot.

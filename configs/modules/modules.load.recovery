@@ -144,7 +144,6 @@ ucsi_glink.ko
 usbmon.ko
 pm8941-pwrkey.ko
 meizu_private.ko
-xcharge_chg_manager.ko
 qti_battery_charger.ko
 qcom-hv-haptics.ko
 i2c-qcom-geni.ko

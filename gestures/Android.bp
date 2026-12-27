@@ -4,7 +4,7 @@
 //
 
 android_app {
-    name: "M2391Gestures",
+    name: "MeizuGestures",
     defaults: ["SettingsLibDefaults"],
     srcs: ["src/**/*.java"],
     resource_dirs: ["res"],

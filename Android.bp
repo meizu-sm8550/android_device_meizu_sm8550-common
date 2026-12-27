@@ -4,60 +4,60 @@
 //
 
 soong_namespace {
-    imports: ["vendor/meizu/m2391"],
+    imports: ["vendor/meizu/sm8550-common"],
 }
 
 vintf_compatibility_matrix {
-    name: "m2391_framework_compatibility_matrix_7",
-    stem: "compatibility_matrix.7.m2391.xml",
-    srcs: ["configs/vintf/framework_compatibility_matrix.7.m2391.xml"],
+    name: "meizu_sm8550_framework_compatibility_matrix_7",
+    stem: "compatibility_matrix.7.meizu_sm8550.xml",
+    srcs: ["configs/vintf/framework_compatibility_matrix.7.meizu_sm8550.xml"],
     system_ext_specific: true,
 }
 
 install_symlink {
-    name: "m2391_link_firmware_wlan_qca_cld_kiwi_v2_WCNSS_qcom_cfg_ini",
+    name: "meizu_sm8550_link_firmware_wlan_qca_cld_kiwi_v2_WCNSS_qcom_cfg_ini",
     soc_specific: true,
     installed_location: "firmware/wlan/qca_cld/kiwi_v2/WCNSS_qcom_cfg.ini",
     symlink_target: "/vendor/etc/wifi/kiwi_v2/WCNSS_qcom_cfg.ini",
 }
 
 install_symlink {
-    name: "m2391_link_firmware_wlan_qca_cld_kiwi_v2_wlan_mac_bin",
+    name: "meizu_sm8550_link_firmware_wlan_qca_cld_kiwi_v2_wlan_mac_bin",
     soc_specific: true,
     installed_location: "firmware/wlan/qca_cld/kiwi_v2/wlan_mac.bin",
     symlink_target: "/mnt/vendor/persist/kiwi_v2/wlan_mac.bin",
 }
 
 install_symlink {
-    name: "m2391_link_firmware_wlanmdsp_otaupdate",
+    name: "meizu_sm8550_link_firmware_wlanmdsp_otaupdate",
     soc_specific: true,
     installed_location: "firmware/wlanmdsp.otaupdate",
     symlink_target: "/data/vendor/firmware/wlanmdsp.mbn",
 }
 
 install_symlink {
-    name: "m2391_link_lib64_libEGL_adreno_so",
+    name: "meizu_sm8550_link_lib64_libEGL_adreno_so",
     soc_specific: true,
     installed_location: "lib64/libEGL_adreno.so",
     symlink_target: "egl/libEGL_adreno.so",
 }
 
 install_symlink {
-    name: "m2391_link_lib64_libGLESv2_adreno_so",
+    name: "meizu_sm8550_link_lib64_libGLESv2_adreno_so",
     soc_specific: true,
     installed_location: "lib64/libGLESv2_adreno.so",
     symlink_target: "egl/libGLESv2_adreno.so",
 }
 
 install_symlink {
-    name: "m2391_link_lib64_libq3dtools_adreno_so",
+    name: "meizu_sm8550_link_lib64_libq3dtools_adreno_so",
     soc_specific: true,
     installed_location: "lib64/libq3dtools_adreno.so",
     symlink_target: "egl/libq3dtools_adreno.so",
 }
 
 cc_library_shared {
-    name: "libemutls_m2391",
+    name: "libemutls_sm8550",
     vendor: true,
     compile_multilib: "64",
     srcs: ["compat/emutls_compat.c"],
@@ -67,7 +67,7 @@ cc_library_shared {
 }
 
 cc_library_shared {
-    name: "libcodec2_m2391",
+    name: "libcodec2_sm8550",
     vendor: true,
     compile_multilib: "64",
     srcs: ["compat/codec2_compat.cpp"],
@@ -84,7 +84,7 @@ cc_library_shared {
 android_app_import {
     name: "ims",
     owner: "meizu",
-    apk: ":m2391_ims_apk",
+    apk: ":meizu_sm8550_ims_apk",
     certificate: "platform",
     privileged: true,
     system_ext_specific: true,
@@ -100,7 +100,7 @@ android_app_import {
 android_app_import {
     name: "QtiTelephonyService",
     owner: "meizu",
-    apk: ":m2391_qti_telephony_service_apk",
+    apk: ":meizu_sm8550_qti_telephony_service_apk",
     certificate: "platform",
     system_ext_specific: true,
     uses_libs: ["qti-telephony-hidl-wrapper"],
@@ -112,7 +112,7 @@ android_app_import {
 android_app_import {
     name: "IFAAService",
     owner: "meizu",
-    apk: ":m2391_ifaa_service_apk",
+    apk: ":meizu_sm8550_ifaa_service_apk",
     certificate: "platform",
     system_ext_specific: true,
     enforce_uses_libs: true,

@@ -4,7 +4,7 @@
 //
 
 runtime_resource_overlay {
-    name: "M2391SecureElementOverlay",
+    name: "MeizuSm8550SecureElementOverlay",
     certificate: "platform",
     product_specific: true,
     sdk_version: "current",

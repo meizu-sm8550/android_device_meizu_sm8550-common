@@ -21,6 +21,6 @@
 
 # Whole-disk UFS LUN nodes accessed by QTI bootctl for GPT A/B slot updates.
 /dev/block/sd[a-f] u:object_r:boot_block_device:s0
-/dev/(sg[0-9]+|ufs-bsg[0-9]*) u:object_r:m2391_ufs_control_device:s0
+/dev/(sg[0-9]+|ufs-bsg[0-9]*) u:object_r:meizu_ufs_control_device:s0
 
-/system/bin/hw/android\.hardware\.boot-service\.qti\.recovery u:object_r:m2391_recovery_bootctl_exec:s0
+/system/bin/hw/android\.hardware\.boot-service\.qti\.recovery u:object_r:meizu_recovery_bootctl_exec:s0

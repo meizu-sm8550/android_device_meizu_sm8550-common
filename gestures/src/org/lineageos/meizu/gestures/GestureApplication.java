@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: The LineageOS Project
  * SPDX-License-Identifier: Apache-2.0
  */
-package org.lineageos.m2391.gestures;
+package org.lineageos.meizu.gestures;
 
 import android.app.ActivityManager;
 import android.app.Application;
@@ -23,7 +23,7 @@ import java.io.IOException;
 
 /** Synchronizes wake gestures and the ultrasonic fingerprint interrupt path. */
 public final class GestureApplication extends Application {
-    private static final String TAG = "M2391Gestures";
+    private static final String TAG = "MeizuGestures";
     private static final int MAX_RETRIES = 30;
     private static final String DOZE_PULSE_ON_AUTH = "doze_pulse_on_auth";
     private Handler mHandler;

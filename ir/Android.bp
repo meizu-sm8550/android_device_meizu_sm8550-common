@@ -4,7 +4,7 @@
 //
 
 cc_binary {
-    name: "android.hardware.ir-service.m2391",
+    name: "android.hardware.ir-service.meizu",
     // Preserve the OEM init service name, SELinux transition and fs_config.
     stem: "vendor.meizu.ir@1.0-service",
     vendor: true,
@@ -16,7 +16,7 @@ cc_binary {
         "liblog",
     ],
     init_rc: ["vendor.meizu.ir@1.0-service.rc"],
-    vintf_fragments: ["android.hardware.ir-service.m2391.xml"],
+    vintf_fragments: ["android.hardware.ir-service.meizu.xml"],
     cflags: ["-Wall", "-Wextra", "-Werror"],
     cpp_std: "c++17",
 }

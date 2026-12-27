@@ -191,14 +191,6 @@ persist.vendor.dpm.vndr.idletimer.mode=default
 drm.service.enabled=true
 vendor.wv.oemcrypto.debug.enable_hlos_data_path=true
 
-# Fingerprint
-persist.vendor.qfp=true
-vendor.meizu.fingerprint.height=190
-vendor.meizu.fingerprint.in-display=true
-vendor.meizu.fingerprint.width=190
-vendor.meizu.fingerprint.x=540
-vendor.meizu.fingerprint.y=1807
-
 # FM
 vendor.hw.fm.init=0
 
@@ -304,9 +296,6 @@ vendor.usb.rmnet.inst.name=rmnet
 vendor.usb.rndis.func.name=gsi
 vendor.usb.use_ffs_mtp=1
 vendor.usb.use_gadget_hal=1
-
-# UWB
-ro.hardware.uwb_uci=SR1XX
 
 # VNDK
 ro.vndk.version=33

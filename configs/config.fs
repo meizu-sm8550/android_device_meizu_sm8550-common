@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Vendor accounts and non-default file capabilities/ownership for m2391.
+# Vendor accounts and non-default file capabilities/ownership for Meizu SM8550 devices.
 
 [AID_VENDOR_QTI_DIAG]
 value: 2901

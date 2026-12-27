@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/meizu/m2391
+COMMON_PATH := device/meizu/sm8550-common
 
 # A/B
 AB_OTA_UPDATER := true
@@ -47,22 +47,17 @@ TARGET_BOOTLOADER_BOARD_NAME := kalama
 TARGET_NO_BOOTLOADER := true
 TARGET_NO_RECOVERY := false
 
-# Display
-TARGET_SCREEN_HEIGHT := 3200
-TARGET_SCREEN_WIDTH := 1440
-
 # Filesystem
-TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/configs/config.fs
+TARGET_FS_CONFIG_GEN := $(COMMON_PATH)/configs/config.fs
 
 # ION
 # Stock QSEE/camera/display blobs use the legacy ION allocator ABI.
 $(call soong_config_set_bool,libion,legacy_impl,true)
 
 # Kernel
-TARGET_DTB_LIST_WILDCARD := meizu/m2391
-TARGET_KERNEL_CONFIG := gki_defconfig m2391.config
+TARGET_KERNEL_CONFIG := gki_defconfig meizu_sm8550.config
 TARGET_KERNEL_DTB := dtbs
-TARGET_KERNEL_SOURCE := kernel/meizu/m2391
+TARGET_KERNEL_SOURCE := kernel/meizu/sm8550
 TARGET_KERNEL_VERSION := 6.18
 
 BOARD_BOOT_HEADER_VERSION := 4
@@ -70,7 +65,6 @@ BOARD_BOOTCONFIG := \
     androidboot.hardware=qcom \
     androidboot.memcg=1 \
     androidboot.usbcontroller=a600000.dwc3
-BOARD_DTBO_CFG := $(TARGET_KERNEL_SOURCE)/arch/arm64/boot/dts/meizu/dtbo.cfg
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_INIT_BOOT_HEADER_VERSION := 4
 BOARD_KERNEL_BASE := 0x00000000
@@ -93,15 +87,15 @@ BOARD_USES_GENERIC_KERNEL_IMAGE := true
 
 # Kernel modules (inline out-of-tree build)
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := false
-BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(DEVICE_PATH)/configs/modules/modules.blocklist.vendor_dlkm
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/configs/modules/modules.load.vendor_dlkm))
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(DEVICE_PATH)/configs/modules/modules.blocklist.vendor_ramdisk
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/configs/modules/modules.load.vendor_ramdisk))
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/configs/modules/modules.load.recovery))
-BOOT_KERNEL_MODULES := $(sort $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD) $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
+BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(COMMON_PATH)/configs/modules/modules.blocklist.vendor_dlkm
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/configs/modules/modules.load.vendor_dlkm))
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(COMMON_PATH)/configs/modules/modules.blocklist.vendor_ramdisk
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/configs/modules/modules.load.vendor_ramdisk))
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/configs/modules/modules.load.recovery))
+BOOT_KERNEL_MODULES = $(sort $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD) $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
 
 TARGET_AUTO_COLLECT_KERNEL_MODULE_DEPS := true
-TARGET_KERNEL_EXT_MODULE_ROOT := kernel/meizu/m2391-modules
+TARGET_KERNEL_EXT_MODULE_ROOT := kernel/meizu/sm8550-modules
 TARGET_MODULE_ALIASES := kiwi_v2.ko:qca_cld3_kiwi_v2.ko
 
 TARGET_KERNEL_EXT_MODULES := \
@@ -109,12 +103,8 @@ TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/touch-drivers/mz_gesture \
     meizu/power-notify \
     meizu/storage \
-    meizu/tof-ai11ba \
-    meizu/tof-vl53l1 \
     meizu/pwm-ir \
     meizu/audio-dummy \
-    meizu/cs35l45 \
-    meizu/cirrus-calibration \
     meizu/power-logger \
     meizu/power-thermal \
     meizu/power-interface \
@@ -129,8 +119,6 @@ TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/securemsm-kernel/crypto-qti \
     qcom/opensource/securemsm-kernel/hdcp \
     meizu/boot-mode \
-    meizu/haptic-hv \
-    nxp/opensource/uwb \
     nxp/opensource/driver \
     qcom/opensource/mm-drivers/msm_ext_display \
     qcom/opensource/mm-drivers/sync_fence \
@@ -156,9 +144,6 @@ TARGET_KERNEL_EXT_MODULES := \
 
 # Metadata
 BOARD_USES_METADATA_PARTITION := true
-
-# OTA
-TARGET_OTA_ASSERT_DEVICE := m2391,meizu20Pro
 
 # Partitions
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
@@ -207,10 +192,10 @@ BOARD_USES_QCOM_HARDWARE := true
 TARGET_BOARD_PLATFORM := kalama
 
 # Properties
-TARGET_ODM_PROP += $(DEVICE_PATH)/configs/properties/odm.prop
-TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/configs/properties/system_ext.prop
-TARGET_SYSTEM_PROP += $(DEVICE_PATH)/configs/properties/system.prop
-TARGET_VENDOR_PROP += $(DEVICE_PATH)/configs/properties/vendor.prop
+TARGET_ODM_PROP += $(COMMON_PATH)/configs/properties/odm.prop
+TARGET_SYSTEM_EXT_PROP += $(COMMON_PATH)/configs/properties/system_ext.prop
+TARGET_SYSTEM_PROP += $(COMMON_PATH)/configs/properties/system.prop
+TARGET_VENDOR_PROP += $(COMMON_PATH)/configs/properties/vendor.prop
 
 # Recovery
 BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := true
@@ -219,22 +204,21 @@ BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := false
 BOARD_RECOVERY_MKBOOTIMG_ARGS := --header_version 4
 BOARD_USES_RECOVERY_AS_BOOT := false
 TARGET_RECOVERY_DENSITY := xxhdpi
-TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/configs/fstab.qcom
+TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/configs/fstab.qcom
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_RECOVERY_UI_SCREEN_WIDTH := 1080
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 
 # Security
-BOARD_SHIPPING_API_LEVEL := 33
 BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 VENDOR_SECURITY_PATCH := 2023-10-01
 
 # SEPolicy
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 
-BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/system_ext/private
+BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/system_ext/private
 
 # Verified Boot
 BOARD_AVB_ENABLE := true
@@ -255,11 +239,11 @@ BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
 # VINTF
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml \
-    $(DEVICE_PATH)/configs/vintf/framework_compatibility_matrix.xml
+    $(COMMON_PATH)/configs/vintf/framework_compatibility_matrix.xml
 DEVICE_MANIFEST_SKUS := kalama
-DEVICE_MANIFEST_KALAMA_FILES := \
-    $(DEVICE_PATH)/configs/vintf/manifest_kalama.xml \
-    $(sort $(wildcard $(DEVICE_PATH)/configs/vintf/manifest/*.xml))
+DEVICE_MANIFEST_KALAMA_FILES += \
+    $(COMMON_PATH)/configs/vintf/manifest_kalama.xml \
+    $(sort $(wildcard $(COMMON_PATH)/configs/vintf/manifest/*.xml))
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix.xml
 
 # Wi-Fi
@@ -275,4 +259,5 @@ WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 
-include vendor/meizu/m2391/BoardConfigVendor.mk
+# Inherit common vendor BoardConfig
+include vendor/meizu/sm8550-common/BoardConfigVendor.mk

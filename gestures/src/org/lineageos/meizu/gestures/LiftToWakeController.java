@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: The LineageOS Project
  * SPDX-License-Identifier: Apache-2.0
  */
-package org.lineageos.m2391.gestures;
+package org.lineageos.meizu.gestures;
 
 import android.app.ActivityManager;
 import android.content.Context;
@@ -19,7 +19,7 @@ import android.view.Display;
 
 final class LiftToWakeController implements SensorEventListener {
     static final String SETTING = "wake_gesture_enabled";
-    private static final String TAG = "M2391LiftToWake";
+    private static final String TAG = "MeizuLiftToWake";
     private static final String SENSOR_TYPE = "com.meizu.sensor.raise";
     private static final long ARM_DELAY_NS = 500_000_000L;
     private final Context mContext;
@@ -84,7 +84,7 @@ final class LiftToWakeController implements SensorEventListener {
         }
         mArmedAt = SystemClock.elapsedRealtimeNanos() + ARM_DELAY_NS;
         mPower.wakeUpWithProximityCheck(SystemClock.uptimeMillis(),
-                PowerManager.WAKE_REASON_GESTURE, "m2391:raise", Display.DEFAULT_DISPLAY);
+                PowerManager.WAKE_REASON_GESTURE, "meizu:raise", Display.DEFAULT_DISPLAY);
     }
 
     @Override

@@ -15,6 +15,6 @@ allow hal_camera_default vendor_persist_dtof_file:dir { search };
 allow hal_camera_default vendor_persist_dtof_file:file r_file_perms;
 get_prop(hal_camera_default, vendor_meizu_camera_id_prop)
 
-# Vendor init executes restorecon in init.camera.m2391.rc at boot.
+# Vendor init executes restorecon in init.camera.<device>.rc at boot.
 allow vendor_init sysfs:file relabelfrom;
 allow vendor_init sysfs_st_dtof:file relabelto;

@@ -4,7 +4,7 @@
 //
 
 cc_binary {
-    name: "android.hardware.vibrator-service.m2391",
+    name: "android.hardware.vibrator-service.meizu",
     vendor: true,
     relative_install_path: "hw",
     srcs: ["service.cpp"],
@@ -13,8 +13,8 @@ cc_binary {
         "libbinder_ndk",
         "liblog",
     ],
-    init_rc: ["vibrator.m2391.rc"],
-    vintf_fragments: ["android.hardware.vibrator-service.m2391.xml"],
+    init_rc: ["vibrator.meizu.rc"],
+    vintf_fragments: ["android.hardware.vibrator-service.meizu.xml"],
     cflags: ["-Wall", "-Wextra", "-Werror"],
     cpp_std: "c++17",
 }

@@ -4,7 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.lineageos.overlay.m2391.se">
+    package="org.lineageos.overlay.meizu.sm8550.se">
     <application android:hasCode="false" />
     <overlay android:targetPackage="com.android.se" android:isStatic="true"
         android:priority="500" />

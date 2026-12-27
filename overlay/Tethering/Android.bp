@@ -4,7 +4,7 @@
 //
 
 runtime_resource_overlay {
-    name: "M2391TetheringOverlay",
+    name: "MeizuSm8550TetheringOverlay",
     manifest: "AndroidManifest.xml",
     resource_dirs: ["res"],
     certificate: "platform",
@@ -13,7 +13,7 @@ runtime_resource_overlay {
 }
 
 runtime_resource_overlay {
-    name: "M2391TetheringOverlayGoogle",
+    name: "MeizuSm8550TetheringOverlayGoogle",
     manifest: "AndroidManifestGoogle.xml",
     resource_dirs: ["res"],
     certificate: "platform",

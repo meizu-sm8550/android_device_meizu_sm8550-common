@@ -4,7 +4,7 @@
 //
 
 runtime_resource_overlay {
-    name: "M2391FrameworkOverlay",
+    name: "MeizuSm8550FrameworkOverlay",
     certificate: "platform",
     product_specific: true,
     sdk_version: "current",

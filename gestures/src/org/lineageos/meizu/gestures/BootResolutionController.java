@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: The LineageOS Project
  * SPDX-License-Identifier: Apache-2.0
  */
-package org.lineageos.m2391.gestures;
+package org.lineageos.meizu.gestures;
 
 import android.content.Context;
 import android.hardware.display.DisplayManager;
@@ -13,8 +13,8 @@ import android.view.Display;
 
 /** Persists the built-in display resolution for early DRM mode selection on reboot. */
 final class BootResolutionController implements DisplayManager.DisplayListener {
-    private static final String TAG = "M2391BootResolution";
-    private static final String PROP = "persist.sys.m2391.boot_resolution";
+    private static final String TAG = "MeizuBootResolution";
+    private static final String PROP = "persist.sys.meizu.boot_resolution";
 
     private final DisplayManager mDisplayManager;
 

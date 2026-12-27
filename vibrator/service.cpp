@@ -27,14 +27,14 @@ static bool writeRawNode(const char* node, const std::string& value) {
     const std::string path = std::string(kMotor) + node;
     int fd = open(path.c_str(), O_WRONLY | O_CLOEXEC);
     if (fd < 0) {
-        __android_log_print(ANDROID_LOG_ERROR, "m2391-vibrator", "open %s: %s",
+        __android_log_print(ANDROID_LOG_ERROR, "meizu-vibrator", "open %s: %s",
                             path.c_str(), strerror(errno));
         return false;
     }
     ssize_t result;
     do { result = write(fd, value.data(), value.size()); } while (result < 0 && errno == EINTR);
     if (result != static_cast<ssize_t>(value.size())) {
-        __android_log_print(ANDROID_LOG_ERROR, "m2391-vibrator", "write %s failed: %s",
+        __android_log_print(ANDROID_LOG_ERROR, "meizu-vibrator", "write %s failed: %s",
                             path.c_str(), result < 0 ? strerror(errno) : "short write");
     }
     close(fd);
@@ -220,10 +220,10 @@ int main() {
     auto vibrator = ndk::SharedRefBase::make<Vibrator>();
     const std::string instance = std::string(IVibrator::descriptor) + "/default";
     if (AServiceManager_addService(vibrator->asBinder().get(), instance.c_str()) != STATUS_OK) {
-        __android_log_print(ANDROID_LOG_ERROR, "m2391-vibrator", "service registration failed");
+        __android_log_print(ANDROID_LOG_ERROR, "meizu-vibrator", "service registration failed");
         return 1;
     }
-    __android_log_print(ANDROID_LOG_INFO, "m2391-vibrator", "registered; AW8697 RAM envelope backend v2");
+    __android_log_print(ANDROID_LOG_INFO, "meizu-vibrator", "registered; AW8697 RAM envelope backend v2");
     ABinderProcess_joinThreadPool();
     return 1;
 }

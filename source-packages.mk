@@ -93,8 +93,8 @@ PRODUCT_PACKAGES += \
     android.hardware.power-service-qti \
     android.hardware.renderscript@1.0-impl \
     android.hardware.thermal-service.qti \
-    android.hardware.usb-service.m2391 \
-    android.hardware.usb.gadget-service.m2391 \
+    android.hardware.usb-service.meizu \
+    android.hardware.usb.gadget-service.meizu \
     android.hardware.wifi-service \
     hostapd \
     hostapd_cli \
