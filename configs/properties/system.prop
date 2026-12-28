@@ -16,3 +16,12 @@ ro.qc.sdk.audio.fluencetype=none
 audio.sys.noisy.broadcast.delay=600
 audio.sys.offload.pstimeout.secs=3
 persist.demo.hdmirotationlock=false
+
+# LMKD
+ro.lmk.kill_heaviest_task=true
+ro.lmk.kill_timeout_ms=100
+ro.lmk.psi_partial_stall_ms=100
+ro.lmk.swap_free_low_percentage=10
+ro.lmk.thrashing_limit=100
+ro.lmk.thrashing_limit_decay=10
+ro.lmk.use_psi=true
