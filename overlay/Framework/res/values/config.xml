@@ -5,6 +5,10 @@
 -->
 <resources>
     <bool name="config_automatic_brightness_available">true</bool>
+    <integer name="config_autoBrightnessBrighteningLightDebounce">1000</integer>
+    <integer name="config_autoBrightnessDarkeningLightDebounce">2500</integer>
+    <integer name="config_autoBrightnessInitialLightSensorRate">100</integer>
+    <integer name="config_lightSensorWarmupTime">200</integer>
 
     <!-- MeizuGestures synchronizes this setting with the Meizu binary mask. -->
     <bool name="config_supportDoubleTapWake">true</bool>
